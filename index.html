@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Con Quest</title>
+<meta name="description" content="Game ôn thi môn K-콘텐츠 트렌드: trắc nghiệm, đúng/sai và ghép cặp thuật ngữ Hàn–Việt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>K-Con Quest</h1>
+      <p>Ôn thi <span class="ko">K-콘텐츠 트렌드</span> bằng trắc nghiệm, đúng/sai và ghép cặp</p>
+    </div>
+    <div class="who"><label for="nick">Tên của bạn</label><input id="nick" maxlength="20" placeholder="vd: Đức" autocomplete="nickname"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="topics" id="topics" role="group" aria-label="Chủ đề"></div>
+  <section id="stage" aria-live="polite"></section>
+</main>
+
+<section class="lb">
+  <div class="wrap">
+    <h2>Bảng xếp hạng</h2>
+    <p>Điểm cao nhất của mỗi người ở từng chế độ. Nhập tên ở trên rồi chơi để lên bảng.</p>
+    <div class="lbtabs" id="lbtabs"></div>
+    <ol class="lbl" id="lbl"></ol>
+    <div class="note" id="lbnote">Bảng xếp hạng đang lưu trên máy này. Ai chơi trên cùng trình duyệt sẽ thấy điểm của nhau.</div>
+  </div>
+</section>
+
+<footer><div class="wrap">Nội dung lấy từ slide các tuần 2–14 của môn K-콘텐츠 트렌드. Phím tắt: 1–4 để chọn đáp án, Enter để sang câu tiếp, ← Đúng / → Sai.</div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
