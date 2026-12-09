@@ -41,32 +41,42 @@ function topics(){
 $("#topics").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;topic=b.dataset.t;store.set("topic",topic);topics();home()});
 
 /* ---------- Trang chủ ---------- */
-const ART={
-quiz:`<svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#e0263f"/><circle cx="240" cy="30" r="70" fill="#ff4d63" opacity=".55"/><g transform="translate(118 18)"><rect x="24" y="52" width="16" height="72" rx="6" fill="#14161c"/><rect x="21" y="44" width="22" height="14" rx="4" fill="#2a2f3c"/><circle cx="32" cy="28" r="28" fill="#ffcf33"/><circle cx="32" cy="28" r="28" fill="url(#g1)"/><circle cx="24" cy="18" r="8" fill="#fff" opacity=".7"/></g><defs><radialGradient id="g1"><stop offset=".55" stop-color="#ffcf33" stop-opacity="0"/><stop offset="1" stop-color="#d99a00"/></radialGradient></defs><text x="22" y="56" font-size="44" font-weight="800" fill="#fff" font-family="Be Vietnam Pro">A B</text><text x="22" y="106" font-size="44" font-weight="800" fill="#fff" opacity=".55" font-family="Be Vietnam Pro">C D</text></svg>`,
-tf:`<svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#1d4fb8"/><rect x="0" y="0" width="150" height="150" fill="#12865a"/><path d="M150 0h150v150H150z" fill="#c8243a"/><path d="M52 78l20 20 40-46" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 52l48 48M246 52l-48 48" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M160 20l-26 52h22l-14 58 40-70h-24l18-40z" fill="#ffcf33" stroke="#14161c" stroke-width="3" stroke-linejoin="round"/></svg>`,
-match:`<svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#ffcf33"/><g font-family="Noto Sans KR" font-weight="800"><rect x="26" y="26" width="104" height="40" rx="10" fill="#fff" stroke="#14161c" stroke-width="3"/><text x="78" y="53" font-size="20" text-anchor="middle" fill="#14161c">한류</text><rect x="26" y="84" width="104" height="40" rx="10" fill="#fff" stroke="#14161c" stroke-width="3"/><text x="78" y="111" font-size="20" text-anchor="middle" fill="#14161c">매체</text></g><g font-family="Be Vietnam Pro" font-weight="800"><rect x="170" y="26" width="104" height="40" rx="10" fill="#1d4fb8"/><text x="222" y="52" font-size="15" text-anchor="middle" fill="#fff">Media</text><rect x="170" y="84" width="104" height="40" rx="10" fill="#e0263f"/><text x="222" y="110" font-size="15" text-anchor="middle" fill="#fff">Hallyu</text></g><path d="M130 46C150 46 150 104 170 104M130 104C150 104 150 46 170 46" stroke="#14161c" stroke-width="3" fill="none" stroke-dasharray="5 5"/></svg>`
+/* Icon SVG (nét 2px, kiểu Lucide) */
+const I={
+quiz:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+tf:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+match:'<path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/>',
+study:'<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+review:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+arrow:'<path d="M5 12h14M13 5l7 7-7 7"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'
 };
+const ic=(k,c="ic")=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+// Chế độ tập trung: ẩn chủ đề, bảng xếp hạng khi đang chơi
+const playing=on=>{document.body.classList.toggle("playing",on);window.scrollTo(0,0)};
 function home(){
-  stop();
-  const d={quiz:"10 câu, 20 giây mỗi câu. Trả lời nhanh và đúng liên tiếp để được điểm thưởng.",tf:"60 giây, trả lời càng nhiều câu càng tốt. Sai thì mất chuỗi.",match:"Ghép 6 cặp thuật ngữ Hàn–Việt càng nhanh càng tốt, sai ít thì điểm cao."};
+  stop();playing(false);
+  const d={quiz:"10 câu · 20 giây mỗi câu. Đúng liên tiếp được thưởng điểm.",tf:"60 giây, trả lời càng nhiều càng tốt. Sai là mất chuỗi.",match:"Ghép 6 cặp thuật ngữ Hàn–Việt, nhanh và ít sai thì điểm cao."};
   const wc=wrongCount();
-  $("#stage").innerHTML=`<div class="study-row">
-    <button class="study" data-m="study"><span class="h">Ôn bài</span><p>Bản rút gọn 10 phút, bảng phải thuộc, dàn ý tự luận. Đọc trước rồi hãy chơi.</p><span class="go">Mở tài liệu →</span></button>
-    <button class="study alt" data-m="review"><span class="h">Ôn câu sai <span class="count">${wc}</span></span><p>${wc?"Làm lại những câu bạn từng sai. Trả lời đúng thì câu được gạch khỏi sổ.":"Chưa có câu sai nào. Chơi trắc nghiệm hoặc đúng/sai trước nhé."}</p><span class="go">${wc?"Ôn ngay →":"Chưa có gì để ôn"}</span></button>
+  $("#stage").innerHTML=`<div class="hero">
+    <button class="feature study" data-m="study"><span class="chip-ic">${ic("study")}</span><span class="txt"><span class="h">Ôn bài trước khi chơi</span><span class="p">Rút gọn 10 phút · bảng phải thuộc · 9 đề tự luận có dàn ý</span></span>${ic("arrow","go")}</button>
+    <button class="feature review${wc?"":" empty"}" data-m="review"${wc?"":" disabled"}><span class="chip-ic">${ic("review")}</span><span class="txt"><span class="h">Ôn câu sai ${wc?`<span class="count">${wc}</span>`:""}</span><span class="p">${wc?"Làm lại đến khi đúng hết":"Chưa có câu sai nào"}</span></span>${wc?ic("arrow","go"):""}</button>
   </div>
-  <div class="modes">${MODES.map(([k,n])=>`<button class="ticket" data-m="${k}">${ART[k]}<span class="body"><span class="h">${n}</span><p>${d[k]}</p><span class="best">Kỷ lục của bạn: ${best[k]||0}</span><span class="go">Chơi ngay →</span></span></button>`).join("")}</div>`;
+  <h2 class="sec">Chọn chế độ chơi</h2>
+  <div class="modes">${MODES.map(([k,n])=>`<button class="mode m-${k}" data-m="${k}"><span class="chip-ic">${ic(k)}</span><span class="h">${n}</span><span class="p">${d[k]}</span><span class="foot"><span class="best">${ic("trophy","ic sm")} ${best[k]||0}</span><span class="go-txt">Chơi ${ic("arrow","ic sm")}</span></span></button>`).join("")}</div>`;
 }
-$("#stage").addEventListener("click",e=>{const m=e.target.closest("[data-m]");if(m)GAMES[m.dataset.m]()});
+$("#stage").addEventListener("click",e=>{if(e.target.closest("[data-quit]")){home();return}const m=e.target.closest("[data-m]");if(m&&!m.disabled)GAMES[m.dataset.m]()});
 
 /* ---------- Ôn bài ---------- */
 const STUDY_TABS=[["quick","Rút gọn 10 phút"],["tables","Bảng phải thuộc"],["essay","Dàn ý tự luận"]];
 function study(tab){
-  stop();
+  stop();playing(true);
   tab=tab||store.get("studyTab","quick");store.set("studyTab",tab);
   const body=tab==="essay"
     ?`<p class="lead">Đọc đề, tự nghĩ dàn ý 1–2 phút, rồi bấm để so với dàn ý gợi ý.</p>${ESSAY.map((e,i)=>`<details class="essay"><summary><b>Đề ${i+1}.</b> ${tx(e[0])}</summary><ol>${e[1].map(p=>`<li>${tx(p)}</li>`).join("")}</ol></details>`).join("")}`
     :NOTES[tab];
-  $("#stage").innerHTML=`<div class="hud"><button class="btn alt" id="bk">← Về trang chủ</button></div>
+  $("#stage").innerHTML=`<div class="hud"><button class="btn ghost" id="bk">${ic("arrow","ic flip")} Trang chủ</button></div>
   <div class="stabs" role="tablist">${STUDY_TABS.map(([k,n])=>`<button role="tab" data-st="${k}" aria-selected="${k===tab}">${n}</button>`).join("")}</div>
   <article class="notes card">${body}</article>
   <div class="row"><button class="btn" id="go">Đọc xong, chơi trắc nghiệm →</button></div>`;
@@ -85,13 +95,13 @@ function review(){
 
 /* ---------- Chế độ 1: Trắc nghiệm ---------- */
 function quiz(list,mode){
-  stop();
+  stop();playing(true);
   mode=mode||"quiz";
   const qs=(list||shuf(pool(Q,6)).slice(0,10)).map(q=>{const o=q[2].map((t,i)=>({t,c:i===q[3]}));return{tp:q[0],q:q[1],o:shuf(o),e:q[4]}});
   let i=0,score=0,streak=0,wrong=[],t0;
   const show=()=>{
     const q=qs[i];t0=Date.now();
-    $("#stage").innerHTML=`<div class="hud"><span class="pill">Câu ${i+1}/${qs.length}</span><span class="pill">Chuỗi ×${streak}</span><b>${score} điểm</b></div><div class="bar"><i id="tb"></i></div>
+    $("#stage").innerHTML=`<div class="hud"><button class="quit" data-quit aria-label="Thoát về trang chủ">${ic("x")}</button><span class="pill">Câu ${i+1}/${qs.length}</span><span class="pill">Chuỗi ×${streak}</span><b>${score} điểm</b></div><div class="bar"><i id="tb"></i></div>
     <div class="card flash"><span class="tag">${TN[q.tp]}</span><p class="qtext">${tx(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${tx(o.t)}</span></button>`).join("")}</div><div id="ex"></div></div>`;
     $("#stage .opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&!b.disabled)pick(+b.dataset.k)});
     timer=setInterval(()=>{const r=Math.max(0,20-(Date.now()-t0)/1000);const b=$("#tb");if(b){b.style.width=(r/20*100)+"%";b.classList.toggle("low",r<6)}if(r<=0)pick(-1)},100);
@@ -111,9 +121,9 @@ function quiz(list,mode){
 
 /* ---------- Chế độ 2: Đúng / Sai 60 giây ---------- */
 function tf(){
-  stop();
+  stop();playing(true);
   const qs=shuf(pool(TF,8));let i=0,score=0,streak=0,right=0,wrong=[],end=Date.now()+60000,lock=false;
-  $("#stage").innerHTML=`<div class="hud"><span class="pill" id="tl">60 giây</span><span class="pill" id="st">Chuỗi ×0</span><b id="sc">0 điểm</b></div><div class="bar"><i id="tb"></i></div><div class="card" id="cd"><span class="tag" id="tg"></span><p class="qtext" id="qt"></p><div id="fb" class="kbd">Phím ← Đúng, → Sai</div><div class="tf"><button class="t" data-a="1">Đúng</button><button class="f" data-a="0">Sai</button></div></div>`;
+  $("#stage").innerHTML=`<div class="hud"><button class="quit" data-quit aria-label="Thoát về trang chủ">${ic("x")}</button><span class="pill" id="tl">60 giây</span><span class="pill" id="st">Chuỗi ×0</span><b id="sc">0 điểm</b></div><div class="bar"><i id="tb"></i></div><div class="card" id="cd"><span class="tag" id="tg"></span><p class="qtext" id="qt"></p><div id="fb" class="kbd">Phím ← Đúng, → Sai</div><div class="tf"><button class="t" data-a="1">Đúng</button><button class="f" data-a="0">Sai</button></div></div>`;
   const show=()=>{const q=qs[i%qs.length];$("#tg").textContent=TN[q[0]];$("#qt").innerHTML=tx(q[1]);const c=$("#cd");c.classList.remove("flash","shake");void c.offsetWidth;c.classList.add("flash")};
   const ans=a=>{if(lock||timer===null)return;const q=qs[i%qs.length],ok=a===q[2];
     if(ok){right++;streak++;score+=10+Math.min(streak-1,10)*2;delWrong(q[1])}else{streak=0;wrong.push([q[1],q[2]?"Đúng":"Sai",q[3]]);addWrong(q[1]);const c=$("#cd");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
@@ -130,10 +140,10 @@ function tf(){
 
 /* ---------- Chế độ 3: Ghép cặp ---------- */
 function match(){
-  stop();
+  stop();playing(true);
   const ps=shuf(pool(M,6)).slice(0,6).map((p,k)=>({id:k,ko:p[1],vi:p[2]}));
   const L=shuf(ps),R=shuf(ps);let sel=null,done=0,miss=0,t0=Date.now();
-  $("#stage").innerHTML=`<div class="hud"><span class="pill" id="tm">0 giây</span><span class="pill" id="ms">Sai 0</span><b id="dn">0/6 cặp</b></div>
+  $("#stage").innerHTML=`<div class="hud"><button class="quit" data-quit aria-label="Thoát về trang chủ">${ic("x")}</button><span class="pill" id="tm">0 giây</span><span class="pill" id="ms">Sai 0</span><b id="dn">0/6 cặp</b></div>
   <div class="card"><p class="qtext" style="font-size:18px">Bấm một thuật ngữ tiếng Hàn rồi bấm nghĩa tiếng Việt của nó.</p><div class="match"><div class="col">${L.map(p=>`<button class="tile ko" data-s="L" data-id="${p.id}">${esc(p.ko)}</button>`).join("")}</div><div class="col">${R.map(p=>`<button class="tile" data-s="R" data-id="${p.id}">${esc(p.vi)}</button>`).join("")}</div></div></div>`;
   timer=setInterval(()=>{$("#tm").textContent=Math.floor((Date.now()-t0)/1000)+" giây"},250);
   $("#stage").querySelector(".match").addEventListener("click",e=>{
@@ -150,7 +160,7 @@ const GAMES={quiz:()=>quiz(),tf,match,study:()=>study(),review};
 
 /* ---------- Kết quả ---------- */
 function result(mode,score,wrong,line){
-  stop();
+  stop();playing(false);
   if(mode==="review"){
     const left=wrongCount();
     $("#stage").innerHTML=`<div class="card"><span class="tag">Ôn câu sai</span><div class="big sm">${esc(line)}</div><p style="margin:6px 0 0;font-weight:600">${left?`Còn ${left} câu trong sổ câu sai.`:"Sổ câu sai đã trống. Giỏi lắm!"}</p>
