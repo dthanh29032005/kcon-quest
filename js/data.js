@@ -118,3 +118,73 @@ const M=[
 ["fd","재현","Tái hiện"],["fd","규범화","Chuẩn hoá"],["fd","유사개별화","Giả cá biệt hoá (Adorno)"],["fd","출생의 비밀","Bí mật thân thế"],["fd","시청률","Tỷ suất người xem"],["fd","검열","Kiểm duyệt"],["fd","담론","Diễn ngôn"],["fd","반지하","Nhà bán hầm"],
 ["gw","원천 IP","IP gốc"],["gw","역소비","Quay lại đọc bản gốc"],["gw","회귀","Hồi quy về quá khứ"],["gw","빙의","Nhập vào nhân vật khác"],["gw","환생","Tái sinh"],["gw","기다리면 무료","Chờ thì miễn phí"],["gw","세로 스크롤","Cuộn dọc"],["gw","확률형 아이템","Vật phẩm ngẫu nhiên (gacha)"],["gw","판호","Giấy phép game của TQ"],["gw","참여문화","Văn hoá tham gia"],["gw","게이트키퍼","Người gác cổng"]
 ];
+
+/* ---------- Câu bổ sung từ tài liệu ôn tập đầy đủ ---------- */
+Q.push(
+["kn","Theo bài giảng, ngành content hiện đại gồm những gì?",["Tác phẩm + IP + fandom + nền tảng + phân phối","Chỉ tác phẩm","Chỉ nền tảng phân phối","Tác phẩm + quảng cáo truyền hình"],0,"Nhạc, MV → concert, livestream → nhân vật, goods: content không dừng ở một tác phẩm."],
+["kn","Trong ba tầng khái niệm, tầng nào rộng nhất?",["콘텐츠","문화콘텐츠","문화상품","매체"],0,"콘텐츠 ⊃ 문화콘텐츠 ⊃ 문화상품."],
+["kn","Ba cách định nghĩa “K” ban đầu gồm những gì?",["Làm ở Hàn, người Hàn làm, mang chất Hàn","Vốn Hàn, đài Hàn, luật Hàn","Tiếng Hàn, idol, drama","Chỉ quốc tịch người sáng tác"],0,"Không cách nào đủ, vì có các ca khó như Squid Game, BLACKPINK, remake."],
+["kp","정동 경제 (Affective Economy) nghĩa là gì?",["Cảm xúc là tiền tệ lưu thông; lòng trung thành của fan quy ra giá trị kinh tế","Kinh tế dựa vào xuất khẩu đĩa nhạc","Chính sách văn hoá của nhà nước","Doanh thu quảng cáo truyền hình"],0,"Idol bộc lộ 진정성 và 취약성 để tăng giá trị cảm xúc."],
+["kp","느낌의 구조 (Structures of Feeling) là gì?",["Cảm xúc chung của một thế hệ mà chưa ai nói thành lời","Cấu trúc bài hát intro–drop","Đội hình vũ đạo nhiều lớp","Hệ thống fanclub trả phí"],0,"K-Pop nghệ thuật hoá trước những cảm xúc đó."],
+["kp","NewJeans 〈Ditto〉 khơi gợi cảm xúc gì?",["Hoài niệm tập thể với tông retro Y2K","Tuyệt vọng → bùng nổ → thanh lọc","Sự giận dữ của thế hệ","Niềm tự hào dân tộc"],0,"Hình ảnh mềm, cảnh quay dài tạo cảm giác yên bình."],
+["kp","Năm bước của hệ thống idol theo đúng thứ tự là gì?",["발굴 → 훈련 → 기획 → 그룹 구성 → 이미지 설계","훈련 → 발굴 → 이미지 설계 → 기획 → 그룹 구성","기획 → 발굴 → 그룹 구성 → 훈련 → 이미지 설계","이미지 설계 → 발굴 → 훈련 → 기획 → 그룹 구성"],0,"Tìm người → đào tạo → concept → cân bằng nhóm → visual, branding."],
+["kp","SM do ai thành lập, năm nào?",["이수만, 1989","박진영, 1997","양현석, 1996","이수만, 1996"],0,"Câu hỏi của 이수만: có thể tạo ra ngôi sao một cách có hệ thống không?"],
+["kp","Super Junior-T là unit hát thể loại gì?",["Trot","Vocal ballad","Tiếng Trung","Hip-hop"],0,"K.R.Y. = vocal, Super Junior-M = tiếng Trung."],
+["kp","동방신기 ở Nhật là ví dụ cho điều gì?",["Xuất khẩu hệ thống: concert dome, fanclub trả phí kiểu Nhật + fandom kiểu Hàn","Hát tiếng Hàn có phụ đề","Lan toả không theo kế hoạch như Gangnam Style","Unit hát tiếng Trung"],0,"Họ còn lọt top Oricon."],
+["kp","Phong cách của YG được mô tả thế nào?",["Hip-hop, R&B, cá tính nghệ sĩ, tự do sáng tác hơn","Đào tạo dài hạn, vũ đạo chuẩn chỉnh, thế giới quan","Dấu ấn Park Jin-young, thử vào Mỹ","Chỉ làm nhóm nữ"],0,"SM = chuẩn hoá; JYP = đại chúng, tính cách; YG = cá tính. Không có cái nào hơn."],
+["kp","Challenge dễ lan toả thường có hook dài bao lâu?",["7–12 giây","1–2 giây","30–40 giây","Cả bài hát"],0,"Ví dụ ZICO 〈아무노래〉 → NewJeans."],
+["kp","Vòng tuần hoàn thành công của K-Pop theo thứ tự là gì?",["기획 → 수행 → 참여 → 재흡수","수행 → 기획 → 재흡수 → 참여","참여 → 기획 → 수행 → 재흡수","재흡수 → 참여 → 수행 → 기획"],0,"Thiết kế cảm xúc → trình diễn → fandom → ngành hấp thụ lại."],
+["kp","Thế hệ 4 bắt đầu khoảng năm nào?",["Khoảng 2018","Khoảng 2003","Khoảng 2012","Sau 2023"],0,"Thế hệ 5 là sau 2023."],
+["kp","Ví dụ nổi tiếng của văn hoá 직캠 là gì?",["EXID Hani 〈위아래〉","BTS ở Wembley","H.O.T. 〈Candy〉","Kim Sisters"],0,"Fancam cắt từng thành viên, hợp thuật toán."],
+["kp","BTS nhận giải gì năm 2017, thể hiện sức mạnh fandom?",["BBMAs Top Social Artist","Grammy Best Album","Oscar","Tony Award"],0,"Fandom thành truyền thông: fan là người dịch, phân phối, sản xuất."],
+["kp","〈SaWaDiKa〉 của Lisa được phát hành qua đâu?",["Công ty riêng LLOUD","YG","SM","JYP"],0,"Người Thái, xuất thân YG, khai thác văn hoá Thái → ca biên giới."],
+["kp","Grammy xếp K-pop vào mục nào, gây tranh cãi về 주변화?",["Asian Pop","World Music","K-Pop riêng","Pop thường"],0,"Câu hỏi: có phải đẩy K-pop ra ngoài lề không?"],
+["fd","“MIRROR + DISCIPLINE” nghĩa là gì?",["Phim vừa cho thấy vấn đề xã hội vừa vẽ lại ranh giới xã hội","Phim chỉ phản ánh hiện thực","Phim chỉ để giải trí","Phim do nhà nước kiểm soát hoàn toàn"],0,"재현 (representation) + 규범화 (normalization)."],
+["fd","“TECHNOLOGY SHAPES STORY” chỉ điều gì về drama thời đầu?",["Phát trực tiếp, bối cảnh hạn chế → tập trung trong nhà, thoại","Dùng CGI nhiều","Quay ở nước ngoài","Chiếu trên Netflix"],0,"Còn INDUSTRY SHAPES STORY: quảng cáo, rating, drama “không được kết thúc”."],
+["fd","Vì sao melodrama phóng đại bỗng bị gọi là “막장”?",["Tiêu chuẩn so sánh của khán giả đã đổi","Vì luật cấm","Vì đạo diễn kém hơn trước","Vì không còn quảng cáo"],0,"Khán giả có drama Mỹ (MacGyver), Nhật, phim Hồng Kông để so sánh."],
+["fd","《천국의 계단》 → 《SKY 캐슬》 cho thấy điều gì?",["Hình thức tinh tế hơn nhưng ngữ pháp ham muốn, xung đột, trừng phạt vẫn còn","Drama Hàn đã bỏ hẳn 막장","Drama chuyển sang hài","Không còn yếu tố gia đình"],0,"Sự tinh tế của hình thức và ngữ pháp câu chuyện là hai chuyện khác nhau."],
+["fd","Câu chốt cho điện ảnh Hàn thập niên 2000 là gì?",["DIFFERENT FILMS BECAME POSSIBLE","CULTURE → INDUSTRY","FAMILY = POWER","SPACE = CLASS"],0,"JSA, 친구, 엽기적인 그녀, 살인의 추억: nhiều thể loại cùng tồn tại."],
+["fd","Ba câu hỏi phân tích của tuần 7 là gì?",["WHY THIS STORY? WHY THIS SOCIETY? WHY THIS MOMENT?","WHO? WHAT? WHERE?","HOW MUCH? HOW LONG? HOW MANY?","WHO MADE IT? WHO PAID? WHO WATCHED?"],0,"Mỗi xã hội có NEED khác nhau."],
+["fd","Cảnh cơn mưa trong Parasite minh hoạ điều gì?",["SAME EVENT · DIFFERENT REALITY","CHILDHOOD × DEATH","ONE TEXT, MANY NEEDS","TECHNOLOGY SHAPES STORY"],0,"Nhà giàu cắm trại chơi, nhà nghèo ngập nhà."],
+["fd","Squid Game có bao nhiêu người chơi?",["456","100","301","1000"],0,"Trò chơi trẻ con × cái chết = ẩn dụ cho nợ, cạnh tranh, bất bình đẳng."],
+["fd","Tác giả người Hàn của 《Maybe Happy Ending》 là ai?",["박천휴 (Hue Park)","봉준호","김기영","황동혁"],0,"Đồng sáng tác với Will Aronson (Mỹ). Giảng viên cố ý không trả lời nó có phải K-content."],
+["fd","Theo tuần 14, điều kiện tăng trưởng của K-DRAMA là gì?",["Lịch phát sóng, rating, quảng cáo · phân phối OTT","PC방 · Internet tốc độ cao","PC통신 · fanfic","Đào tạo idol · fandom số"],0,"Hình thức drama do cấu trúc đài quyết định, không chỉ do khán giả."],
+["gw","MMORPG nào là nguyên mẫu văn hoá cộng đồng online Hàn?",["리니지","스타크래프트","PUBG","바람의 나라"],0,"혈맹, guild, kinh tế ảo, quan hệ xã hội."],
+["gw","E-sports Hàn được thể chế hoá từ game nào?",["스타크래프트","리니지","PUBG","메이플스토리"],0,"Văn hoá thi đấu ở PC방 → giải chuyên nghiệp, truyền hình → LCK."],
+["gw","판호 là gì?",["Giấy phép phát hành game của Trung Quốc","Vật phẩm ngẫu nhiên","Thu phí một phần","Giải e-sports"],0,"Một trong các thách thức của K-GAME, cùng 확률형 아이템 và console."],
+["gw","Nền tảng nào đưa webtoon Hàn ra toàn cầu?",["WEBTOON, LINE망가, 픽코마","Netflix, Disney+, Hulu","Wattpad, Tapas, Radish","Steam, Epic, PlayStation"],0,"Ra Bắc Mỹ, Nhật, châu Âu."],
+["gw","PC통신 thập niên 1990 gồm những dịch vụ nào?",["하이텔, 천리안","네이버, 다음","조아라, 문피아","카카오페이지, 리디"],0,"Tác giả gặp độc giả không cần nhà xuất bản duyệt."],
+["gw","조아라, 문피아 thay đổi điều gì?",["Ai cũng đăng truyện được; lượt xem, đề cử là chỉ số thị trường thời gian thực","Chỉ đăng truyện đã in","Chỉ nhận tác giả nổi tiếng","Chỉ đăng webtoon"],0,"Đăng miễn phí để tìm độc giả, đăng trả phí khi truyện đã được kiểm chứng."],
+["gw","Nền tảng nào nổi bật với mô hình “기다리면 무료”?",["카카오페이지","문피아","리디","네이버 시리즈"],0,"Tối ưu thanh toán mobile."],
+["gw","CP (콘텐츠 프로바이더) trong chuỗi web novel làm gì?",["Biên tập, hợp đồng, quản lý bản quyền","Viết truyện","Đọc và bình luận","In sách giấy"],0,"Tác giả → CP / agency → nền tảng → độc giả."],
+["gw","상태창, 헌터, 레벨업 trong web novel cho thấy điều gì?",["Ngữ pháp game RPG được đưa vào truyện","Ảnh hưởng của drama gia đình","Truyện lịch sử Joseon","Ảnh hưởng của K-Pop"],0,"Tăng trưởng hiện thành con số, độc giả cảm nhận trực tiếp sự trưởng thành."],
+["gw","Web novel nào có bản tiếng Anh lên NYT bestseller?",["상수리나무 아래","재벌집 막내아들","퇴마록","그놈은 멋있었다"],0,"Under the Oak Tree."],
+["gw","《선재 업고 튀어》 được chuyển thành drama của đài nào?",["tvN","JTBC","KBS","Netflix"],0,"재벌집 막내아들 mới là drama JTBC."],
+["gw","Vì sao độc giả trả tiền dù có thể chờ miễn phí?",["Cái giá của việc chờ đợi và sự nhập tâm cảm xúc","Vì bắt buộc theo luật","Vì truyện miễn phí bị cắt nội dung","Vì được tặng quà"],0,"Cùng mô hình với webtoon: coin, 기다리면 무료, 선공개, bán IP."],
+["gw","Toàn cầu hoá K-content theo tuần 14 gồm mấy lớp?",["5 lớp: sản phẩm · vận hành · nền tảng · IP · fandom","1 lớp: bán sản phẩm","3 lớp: nhạc · phim · game","2 lớp: trong nước · ngoài nước"],0,"Không chỉ bán tác phẩm mà mở rộng cả hệ thống."]
+);
+
+TF.push(
+["kp","Seo Taiji chứng minh có thị trường cho ngành idol.",true,"Nhưng ông không tạo ra hệ thống idol."],
+["kp","Trong ba công ty SM, JYP, YG có một phong cách tốt nhất.",false,"Đó là các chiến lược cùng tồn tại."],
+["kp","Kim Sisters lên Ed Sullivan Show nhiều hơn cả Beatles.",true,"22 lần."],
+["kp","Thế hệ 3 là thế hệ “sinh ra trên nền tảng toàn cầu”.",false,"Đó là thế hệ 4. Thế hệ 3 = “tạo fandom toàn cầu”."],
+["kp","Super Junior-M có thành viên gốc Hoa và hát tiếng Trung.",true,"Tiền lệ cho EXO-M."],
+["kn","Cùng một drama, xem qua TV hay Netflix thì cấu trúc ngành giống hệt nhau.",false,"Cấu trúc ngành hoàn toàn khác."],
+["kn","Ngày nay “K-” đã thành thương hiệu, vượt qua nhãn xuất xứ.",true,"Xuất xứ + hệ thống sản xuất + phong cách + nhận thức của khán giả."],
+["fd","《하녀》 The Housemaid ra mắt năm 1956.",false,"1960. 《자유부인》 mới là 1956."],
+["fd","Điều quan trọng của hiệu ứng Jurassic Park là con số chính xác.",false,"Quan trọng là nhận thức văn hoá có thể thành ngành."],
+["fd","《겨울연가》 hấp dẫn khán giả Nhật vì nhu cầu “thay đổi xã hội”.",false,"Đó là hoài niệm. “Cộng hưởng với thay đổi” là ca Trung Quốc."],
+["fd","Parasite và Squid Game là hai kiểu thành công khác nhau.",true,"Một đổi diễn ngôn điện ảnh, một biến việc xem thành hành động văn hoá."],
+["gw","Kinh doanh toàn cầu của doanh nghiệp Hàn luôn là xuất khẩu truyện của tác giả Hàn.",false,"Có cả sáng tác tại chỗ trên nền tảng Hàn sở hữu."],
+["gw","《리니지》 ra mắt năm 1998.",true,"《바람의 나라》 là 1996."],
+["gw","GL là thể loại lớn hơn BL.",false,"GL nhỏ hơn BL nhưng đang tăng."],
+["gw","Khủng hoảng IMF 1997 là một trong các điều kiện phát triển game Hàn.",true,"Cùng Internet tốc độ cao và PC방."]
+);
+
+M.push(
+["kn","문화콘텐츠","Nội dung văn hoá"],
+["kp","카타르시스","Thanh lọc cảm xúc"],["kp","홈마","Fan chụp ảnh chuyên nghiệp"],["kp","엔딩요정","Khoảnh khắc cuối bài"],["kp","기획사","Công ty quản lý"],["kp","응원봉","Lightstick"],["kp","주변화","Đẩy ra ngoài lề"],["kp","자기생산성","Tính tự sinh (Fischer-Lichte)"],
+["fd","막장 드라마","Drama bát nháo, cực đoan"],["fd","편성","Lịch phát sóng"],["fd","공감","Cộng hưởng"],["fd","한국형 블록버스터","Bom tấn kiểu Hàn"],
+["gw","초고속인터넷","Internet tốc độ cao"],["gw","부분유료화","Thu phí một phần"],["gw","선공개","Trả tiền đọc trước"],["gw","대여점","Tiệm cho thuê sách"],["gw","상태창","Bảng trạng thái"]
+);

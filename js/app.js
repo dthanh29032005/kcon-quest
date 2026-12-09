@@ -19,6 +19,13 @@ const store={
 /* ---------- Trạng thái ---------- */
 let topic=store.get("topic","all"), timer=null, keyH=null;
 const best=store.get("best",{quiz:0,tf:0,match:0});
+// Sổ câu sai: { "nội dung câu": true }. Trả lời đúng ở bất kỳ chế độ nào thì câu được xoá khỏi sổ.
+const wrongs=store.get("wrongs",{});
+const addWrong=t=>{wrongs[t]=true;store.set("wrongs",wrongs)};
+const delWrong=t=>{if(wrongs[t]){delete wrongs[t];store.set("wrongs",wrongs)}};
+const wrongCount=()=>Q.filter(q=>wrongs[q[1]]).length+TF.filter(q=>wrongs[q[1]]).length;
+// Chuyển câu đúng/sai thành câu trắc nghiệm 2 lựa chọn
+const tfAsQ=q=>[q[0],q[1],["Đúng","Sai"],q[2]?0:1,q[3]];
 const nickEl=$("#nick"); nickEl.value=store.get("nick","");
 nickEl.addEventListener("input",()=>{store.set("nick",nickEl.value.trim());drawLb()});
 
@@ -42,14 +49,45 @@ match:`<svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slic
 function home(){
   stop();
   const d={quiz:"10 câu, 20 giây mỗi câu. Trả lời nhanh và đúng liên tiếp để được điểm thưởng.",tf:"60 giây, trả lời càng nhiều câu càng tốt. Sai thì mất chuỗi.",match:"Ghép 6 cặp thuật ngữ Hàn–Việt càng nhanh càng tốt, sai ít thì điểm cao."};
-  $("#stage").innerHTML=`<div class="modes">${MODES.map(([k,n])=>`<button class="ticket" data-m="${k}">${ART[k]}<span class="body"><span class="h">${n}</span><p>${d[k]}</p><span class="best">Kỷ lục của bạn: ${best[k]||0}</span><span class="go">Chơi ngay →</span></span></button>`).join("")}</div>`;
+  const wc=wrongCount();
+  $("#stage").innerHTML=`<div class="study-row">
+    <button class="study" data-m="study"><span class="h">Ôn bài</span><p>Bản rút gọn 10 phút, bảng phải thuộc, dàn ý tự luận. Đọc trước rồi hãy chơi.</p><span class="go">Mở tài liệu →</span></button>
+    <button class="study alt" data-m="review"><span class="h">Ôn câu sai <span class="count">${wc}</span></span><p>${wc?"Làm lại những câu bạn từng sai. Trả lời đúng thì câu được gạch khỏi sổ.":"Chưa có câu sai nào. Chơi trắc nghiệm hoặc đúng/sai trước nhé."}</p><span class="go">${wc?"Ôn ngay →":"Chưa có gì để ôn"}</span></button>
+  </div>
+  <div class="modes">${MODES.map(([k,n])=>`<button class="ticket" data-m="${k}">${ART[k]}<span class="body"><span class="h">${n}</span><p>${d[k]}</p><span class="best">Kỷ lục của bạn: ${best[k]||0}</span><span class="go">Chơi ngay →</span></span></button>`).join("")}</div>`;
 }
 $("#stage").addEventListener("click",e=>{const m=e.target.closest("[data-m]");if(m)GAMES[m.dataset.m]()});
 
-/* ---------- Chế độ 1: Trắc nghiệm ---------- */
-function quiz(){
+/* ---------- Ôn bài ---------- */
+const STUDY_TABS=[["quick","Rút gọn 10 phút"],["tables","Bảng phải thuộc"],["essay","Dàn ý tự luận"]];
+function study(tab){
   stop();
-  const qs=shuf(pool(Q,6)).slice(0,10).map(q=>{const o=q[2].map((t,i)=>({t,c:i===q[3]}));return{tp:q[0],q:q[1],o:shuf(o),e:q[4]}});
+  tab=tab||store.get("studyTab","quick");store.set("studyTab",tab);
+  const body=tab==="essay"
+    ?`<p class="lead">Đọc đề, tự nghĩ dàn ý 1–2 phút, rồi bấm để so với dàn ý gợi ý.</p>${ESSAY.map((e,i)=>`<details class="essay"><summary><b>Đề ${i+1}.</b> ${tx(e[0])}</summary><ol>${e[1].map(p=>`<li>${tx(p)}</li>`).join("")}</ol></details>`).join("")}`
+    :NOTES[tab];
+  $("#stage").innerHTML=`<div class="hud"><button class="btn alt" id="bk">← Về trang chủ</button></div>
+  <div class="stabs" role="tablist">${STUDY_TABS.map(([k,n])=>`<button role="tab" data-st="${k}" aria-selected="${k===tab}">${n}</button>`).join("")}</div>
+  <article class="notes card">${body}</article>
+  <div class="row"><button class="btn" id="go">Đọc xong, chơi trắc nghiệm →</button></div>`;
+  // Bọc chữ Hàn trong tài liệu để dùng đúng font
+  $("#stage .notes").querySelectorAll("li,p,td,th,h3,summary").forEach(n=>{if(!n.querySelector("span.ko"))n.innerHTML=n.innerHTML.replace(/([가-힣][가-힣\s·]*[가-힣]|[가-힣])/g,'<span class="ko">$1</span>')});
+  $("#bk").onclick=home;$("#go").onclick=()=>quiz();
+  $("#stage .stabs").addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(b){study(b.dataset.st);$("#stage").scrollIntoView({block:"start"})}});
+}
+
+/* ---------- Ôn câu sai ---------- */
+function review(){
+  const list=[...Q.filter(q=>wrongs[q[1]]),...TF.filter(q=>wrongs[q[1]]).map(tfAsQ)];
+  if(!list.length){home();return}
+  quiz(shuf(list).slice(0,15),"review");
+}
+
+/* ---------- Chế độ 1: Trắc nghiệm ---------- */
+function quiz(list,mode){
+  stop();
+  mode=mode||"quiz";
+  const qs=(list||shuf(pool(Q,6)).slice(0,10)).map(q=>{const o=q[2].map((t,i)=>({t,c:i===q[3]}));return{tp:q[0],q:q[1],o:shuf(o),e:q[4]}});
   let i=0,score=0,streak=0,wrong=[],t0;
   const show=()=>{
     const q=qs[i];t0=Date.now();
@@ -57,15 +95,15 @@ function quiz(){
     <div class="card flash"><span class="tag">${TN[q.tp]}</span><p class="qtext">${tx(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${tx(o.t)}</span></button>`).join("")}</div><div id="ex"></div></div>`;
     $("#stage .opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&!b.disabled)pick(+b.dataset.k)});
     timer=setInterval(()=>{const r=Math.max(0,20-(Date.now()-t0)/1000);const b=$("#tb");if(b){b.style.width=(r/20*100)+"%";b.classList.toggle("low",r<6)}if(r<=0)pick(-1)},100);
-    onKey(e=>{const n="1234".indexOf(e.key);if(n>=0)pick(n);else if(e.key==="Enter"&&$("#nx"))$("#nx").click()});
+    onKey(e=>{const n="1234".indexOf(e.key);if(n>=0&&n<q.o.length)pick(n);else if(e.key==="Enter"&&$("#nx"))$("#nx").click()});
   };
   const pick=k=>{
     if(timer===null)return;clearInterval(timer);timer=null;
     const q=qs[i],r=Math.max(0,20-(Date.now()-t0)/1000),ok=k>=0&&q.o[k].c;
     document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.o[j].c)b.classList.add("ok");else if(j===k)b.classList.add("bad")});
-    if(ok){streak++;score+=100+Math.round(r*5)+(streak>1?(streak-1)*20:0)}else{streak=0;wrong.push([q.q,q.o.find(o=>o.c).t,q.e])}
+    if(ok){streak++;score+=100+Math.round(r*5)+(streak>1?(streak-1)*20:0);delWrong(q.q)}else{streak=0;wrong.push([q.q,q.o.find(o=>o.c).t,q.e]);addWrong(q.q)}
     $("#ex").innerHTML=`<div class="exp ${ok?"ok":"bad"}"><b>${ok?"Chính xác!":k<0?"Hết giờ!":"Chưa đúng."}</b> ${tx(q.e)}</div><div class="row"><button class="btn" id="nx">${i<qs.length-1?"Câu tiếp →":"Xem kết quả"}</button></div>`;
-    $("#nx").onclick=()=>{i++;i<qs.length?show():result("quiz",score,wrong,`${qs.length-wrong.length}/${qs.length} câu đúng`)};
+    $("#nx").onclick=()=>{i++;i<qs.length?show():result(mode,score,wrong,`${qs.length-wrong.length}/${qs.length} câu đúng`)};
     $("#nx").focus();
   };
   show();
@@ -78,7 +116,7 @@ function tf(){
   $("#stage").innerHTML=`<div class="hud"><span class="pill" id="tl">60 giây</span><span class="pill" id="st">Chuỗi ×0</span><b id="sc">0 điểm</b></div><div class="bar"><i id="tb"></i></div><div class="card" id="cd"><span class="tag" id="tg"></span><p class="qtext" id="qt"></p><div id="fb" class="kbd">Phím ← Đúng, → Sai</div><div class="tf"><button class="t" data-a="1">Đúng</button><button class="f" data-a="0">Sai</button></div></div>`;
   const show=()=>{const q=qs[i%qs.length];$("#tg").textContent=TN[q[0]];$("#qt").innerHTML=tx(q[1]);const c=$("#cd");c.classList.remove("flash","shake");void c.offsetWidth;c.classList.add("flash")};
   const ans=a=>{if(lock||timer===null)return;const q=qs[i%qs.length],ok=a===q[2];
-    if(ok){right++;streak++;score+=10+Math.min(streak-1,10)*2}else{streak=0;wrong.push([q[1],q[2]?"Đúng":"Sai",q[3]]);const c=$("#cd");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
+    if(ok){right++;streak++;score+=10+Math.min(streak-1,10)*2;delWrong(q[1])}else{streak=0;wrong.push([q[1],q[2]?"Đúng":"Sai",q[3]]);addWrong(q[1]);const c=$("#cd");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
     $("#fb").innerHTML=ok?`<b style="color:var(--ok)">Đúng rồi!</b>`:`<b style="color:var(--bad)">Sai.</b> ${tx(q[3])}`;
     $("#sc").textContent=score+" điểm";$("#st").textContent="Chuỗi ×"+streak;i++;
     if(i>=qs.length*2){finish();return}
@@ -108,11 +146,19 @@ function match(){
   });
 }
 
-const GAMES={quiz,tf,match};
+const GAMES={quiz:()=>quiz(),tf,match,study:()=>study(),review};
 
 /* ---------- Kết quả ---------- */
 function result(mode,score,wrong,line){
   stop();
+  if(mode==="review"){
+    const left=wrongCount();
+    $("#stage").innerHTML=`<div class="card"><span class="tag">Ôn câu sai</span><div class="big sm">${esc(line)}</div><p style="margin:6px 0 0;font-weight:600">${left?`Còn ${left} câu trong sổ câu sai.`:"Sổ câu sai đã trống. Giỏi lắm!"}</p>
+    <div class="row">${left?`<button class="btn" id="again">Ôn tiếp</button>`:""}<button class="btn alt" id="hm">Về trang chủ</button></div>
+    ${wrong.length?`<div class="wrong"><h3 style="font-size:20px;margin-bottom:10px">Vẫn còn sai</h3><ol>${wrong.map(w=>`<li>${tx(w[0])}<small>Đáp án: <b>${tx(w[1])}</b> · ${tx(w[2])}</small></li>`).join("")}</ol></div>`:""}</div>`;
+    if($("#again"))$("#again").onclick=review;$("#hm").onclick=home;($("#again")||$("#hm")).focus();
+    return;
+  }
   const rec=score>(best[mode]||0);if(rec){best[mode]=score;store.set("best",best)}
   const nm=MODES.find(m=>m[0]===mode)[1];
   $("#stage").innerHTML=`<div class="card"><span class="tag">${nm} · ${esc(topic==="all"?"Tất cả chủ đề":TN[topic])}</span><div class="big">${score}</div><p style="margin:6px 0 0;font-weight:600">${esc(line)}${rec?" · Kỷ lục mới!":` · Kỷ lục của bạn: ${best[mode]}`}</p><p id="sv" class="kbd"></p>
