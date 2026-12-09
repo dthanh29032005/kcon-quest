@@ -13,7 +13,15 @@
   --t-fast:150ms;--t:220ms;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
+:root[data-theme=dark]{
+  --bg:#100e1a;--surface:#1a1727;--surface-2:#242036;--ink:#f1effa;--muted:#b3aecb;--line:#332e48;
+  --primary:#a78bfa;--on-primary:#160f2e;--primary-ink:#c4b5fd;--primary-soft:#2b2350;
+  --red:#fb7185;--red-soft:#3a1620;--amber:#fbbf24;--amber-soft:#3a2a0c;--blue:#93b4ff;--blue-soft:#1b2648;
+  --ok:#4ade80;--ok-bg:#13301f;--bad:#fb7185;--bad-bg:#3a1620;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --bg:#100e1a;--surface:#1a1727;--surface-2:#242036;--ink:#f1effa;--muted:#b3aecb;--line:#332e48;
   --primary:#a78bfa;--on-primary:#160f2e;--primary-ink:#c4b5fd;--primary-soft:#2b2350;
   --red:#fb7185;--red-soft:#3a1620;--amber:#fbbf24;--amber-soft:#3a2a0c;--blue:#93b4ff;--blue-soft:#1b2648;
@@ -88,7 +96,8 @@ button:disabled{cursor:default}
 .feature:not(:disabled):hover{transform:translateY(-2px)}
 .feature:not(:disabled):active{transform:translateY(0) scale(.99)}
 .count{background:var(--red);color:#fff;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800;line-height:1.6}
-@media (prefers-color-scheme:dark){.count{color:#2a0610}}
+:root[data-theme=dark] .count{color:#2a0610}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .count{color:#2a0610}}
 
 /* Ba chế độ chơi */
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -213,3 +222,11 @@ body.playing #stage{padding-top:20px;max-width:760px;margin:0 auto;min-height:70
 .lbl li.me{outline:2px solid var(--primary);background:var(--primary-soft)}
 .note{font-size:13.5px;color:var(--muted);margin-top:12px}
 footer{padding:8px 0 calc(32px + env(safe-area-inset-bottom));color:var(--muted);font-size:13.5px;line-height:1.6}
+
+/* Nút đổi sáng/tối */
+.right{display:flex;align-items:center;gap:8px}
+.theme{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);display:grid;place-items:center;color:var(--ink);transition:border-color var(--t-fast)}
+.theme:hover{border-color:var(--primary)}
+.theme .moon{display:none}
+:root[data-theme=dark] .theme .sun{display:none}:root[data-theme=dark] .theme .moon{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:none}:root:not([data-theme=light]) .theme .moon{display:block}}

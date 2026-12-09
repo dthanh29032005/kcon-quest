@@ -202,5 +202,12 @@ function save(mode,score){
   drawLb();
 }
 
+/* ---------- Đổi nền sáng / tối ---------- */
+$("#theme").addEventListener("click",()=>{
+  const root=document.documentElement;
+  const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme=dark?"light":"dark";store.set("theme",root.dataset.theme);
+});
+
 topics();home();drawLb();
 })();
